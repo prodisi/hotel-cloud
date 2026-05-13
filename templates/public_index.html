@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-5 text-white text-center">
+    <div class="col-md-12 py-5">
+        <h1 class="display-3 fw-bold">Nikmati Kesejukan Hotel Kami</h1>
+        <p class="lead">Temukan ketenangan di lereng pegunungan yang asri.</p>
+        <div class="mt-4">
+            <span class="badge bg-success p-3 fs-5">Tersedia {{ available_count }} Kamar Kosong Hari Ini!</span>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <h3 class="text-white mb-4 fw-bold">Pilihan Kamar Kami</h3>
+    </div>
+    {% for type in room_types %}
+    <div class="col-md-4 mb-4">
+        <div class="card glass-card h-100 shadow border-0">
+            <div class="card-body">
+                <h4 class="fw-bold">{{ type.type_name }}</h4>
+                <p class="text-muted">{{ type.description }}</p>
+                <hr>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="small text-muted d-block">Mulai dari</span>
+                        <h5 class="text-success fw-bold">Rp {{ "{:,.0f}".format(type.price_per_night) }}<small class="text-muted">/malam</small></h5>
+                    </div>
+                    <div class="text-end">
+                        <span class="badge bg-info text-dark">Kapasitas {{ type.capacity }} Orang</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-4">
+                <button class="btn btn-outline-primary w-100">Hubungi Resepsionis untuk Pesan</button>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

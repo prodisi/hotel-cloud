@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Manajemen Reservasi</h2>
+    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addBookingModal">Reservasi Baru</button>
+</div>
+
+<table class="table table-striped bg-white shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Tamu</th>
+            <th>Kamar</th>
+            <th>Check-in</th>
+            <th>Check-out</th>
+            <th>Total Harga</th>
+            <th>Status</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.guest.full_name }}</td>
+            <td>{{ booking.room.room_number }}</td>
+            <td>{{ booking.check_in_date }}</td>
+            <td>{{ booking.check_out_date }}</td>
+            <td>Rp {{ "{:,.0f}".format(booking.total_price) }}</td>
+            <td><span class="badge bg-info">{{ booking.status }}</span></td>
+            <td>
+                {% if booking.status != 'checked_out' %}
+                <a href="/checkout/{{ booking.id }}" class="btn btn-sm btn-warning">Check Out</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- Modal Reservasi -->
+<div class="modal fade" id="addBookingModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form action="/add_booking" method="POST">
+                <div class="modal-header">
+                    <h5 class="modal-title">Buat Reservasi Baru</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label>Nama Tamu</label>
+                        <input type="text" name="guest_name" class="form-control" placeholder="Input nama tamu baru" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Pilih Kamar (Hanya yang Tersedia)</label>
+                        <select name="room_id" class="form-control" required>
+                            {% for room in rooms %}
+                                {% if room.status == 'available' %}
+                                <option value="{{ room.id }}">{{ room.room_number }} - {{ room.room_type.type_name }}</option>
+                                {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label>Check-in</label>
+                            <input type="date" name="check_in" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label>Check-out</label>
+                            <input type="date" name="check_out" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-success">Konfirmasi Booking</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

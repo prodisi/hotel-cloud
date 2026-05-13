@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4 text-white">
+    <div class="col-md-12">
+        <h2 class="display-5 fw-bold">Selamat Datang, {{ current_user.username }}</h2>
+        <p class="lead">Udara sejuk, pelayanan hangat. Berikut status operasional saat ini.</p>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <!-- Card Kamar Kosong -->
+    <div class="col-md-4 mb-3">
+        <div class="card glass-card text-dark shadow border-0">
+            <div class="card-body text-center py-4">
+                <h5 class="text-uppercase text-muted fw-bold">Kamar Tersedia</h5>
+                <h1 class="display-3 fw-bold text-success">{{ available_count }}</h1>
+                <p class="mb-0">Siap melayani tamu</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Hunian -->
+    <div class="col-md-4 mb-3">
+        <div class="card glass-card text-dark shadow border-0">
+            <div class="card-body text-center py-4">
+                <h5 class="text-uppercase text-muted fw-bold">Tingkat Hunian</h5>
+                <h1 class="display-3 fw-bold text-primary">{{ occupancy_rate|round(1) }}%</h1>
+                <p class="mb-0">Kamar terisi</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-10 mx-auto">
+        <div class="card glass-card shadow border-0">
+            <div class="card-header bg-transparent border-0 pt-4">
+                <h4 class="fw-bold">List Kamar Kosong di Area Pegunungan</h4>
+            </div>
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>No. Kamar</th>
+                                <th>Tipe Kamar</th>
+                                <th>Kapasitas</th>
+                                <th>Harga Per Malam</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for room in available_rooms %}
+                            <tr>
+                                <td class="fw-bold">{{ room.room_number }}</td>
+                                <td><span class="badge bg-secondary">{{ room.room_type.type_name }}</span></td>
+                                <td>{{ room.room_type.capacity }} Tamu</td>
+                                <td class="text-success fw-bold">Rp {{ "{:,.0f}".format(room.room_type.price_per_night) }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

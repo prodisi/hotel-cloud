@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Daftar Kamar</h2>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addRoomModal">Tambah Kamar</button>
+</div>
+
+<table class="table table-bordered bg-white shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Nomor Kamar</th>
+            <th>Tipe</th>
+            <th>Harga/Malam</th>
+            <th>Status</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for room in rooms %}
+        <tr>
+            <td>{{ room.room_number }}</td>
+            <td>{{ room.room_type.type_name }}</td>
+            <td>Rp {{ "{:,.0f}".format(room.room_type.price_per_night) }}</td>
+            <td>
+                <span class="badge {% if room.status == 'available' %}bg-success{% else %}bg-danger{% endif %}">
+                    {{ room.status }}
+                </span>
+            </td>
+            <td>
+                <a href="/delete_room/{{ room.id }}" class="btn btn-sm btn-danger" onclick="return confirm('Hapus kamar ini?')">Hapus</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- Modal Tambah Kamar -->
+<div class="modal fade" id="addRoomModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form action="/add_room" method="POST">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah Kamar Baru</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label>Nomor Kamar</label>
+                        <input type="text" name="room_number" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Tipe Kamar</label>
+                        <select name="room_type_id" class="form-control">
+                            {% for type in room_types %}
+                            <option value="{{ type.id }}">{{ type.type_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

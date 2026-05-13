@@ -1,0 +1,31 @@
+/* Latar Belakang Pegunungan */
+body {
+    background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Overlay Gelap agar background tidak terlalu terang */
+.overlay {
+    background-color: rgba(0, 0, 0, 0.4);
+    min-height: 100vh;
+}
+
+/* Efek Glassmorphism untuk Kartu */
+.glass-card {
+    background: rgba(255, 255, 255, 0.85); /* Semi transparan putih */
+    backdrop-filter: blur(10px);
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.navbar {
+    background: rgba(0, 0, 0, 0.8) !important;
+    backdrop-filter: blur(5px);
+}
+
+.navbar-brand img {
+    height: 40px;
+    margin-right: 10px;
+}
